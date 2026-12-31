@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>小島工作手帳 🌿 心理師日常傳送門</title>
+  <title>Lynn工作島 🌿</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
@@ -41,11 +41,6 @@
       --honey-deep: #B88E32;
       --honey-bg: #FDF7E6;
       --honey-border: #F2E0B2;
-
-      /* 行政子分類微調色 */
-      --sub-online: #8AC4B6;
-      --sub-talk: #E6A58C;
-      --sub-workshop: #B4A2D8;
 
       --shadow-soft: 0 8px 24px rgba(122, 98, 72, 0.07);
       --shadow-hover: 0 12px 28px rgba(122, 98, 72, 0.12);
@@ -159,12 +154,9 @@
     }
 
     .hero-quote {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--text-sub);
       margin-top: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .hero-actions {
@@ -220,26 +212,10 @@
       box-shadow: 0 4px 12px rgba(89, 70, 56, 0.2);
     }
 
-    .tab-btn[data-filter="intake"].active {
-      background: var(--mint-main);
-      border-color: var(--mint-main);
-    }
-
-    .tab-btn[data-filter="counseling"].active {
-      background: var(--peach-main);
-      border-color: var(--peach-main);
-    }
-
-    .tab-btn[data-filter="dept"].active {
-      background: var(--sky-main);
-      border-color: var(--sky-main);
-    }
-
-    .tab-btn[data-filter="admin"].active {
-      background: var(--honey-main);
-      border-color: var(--honey-main);
-      color: #554020;
-    }
+    .tab-btn[data-filter="intake"].active { background: var(--mint-main); border-color: var(--mint-main); }
+    .tab-btn[data-filter="counseling"].active { background: var(--peach-main); border-color: var(--peach-main); }
+    .tab-btn[data-filter="dept"].active { background: var(--sky-main); border-color: var(--sky-main); }
+    .tab-btn[data-filter="admin"].active { background: var(--honey-main); border-color: var(--honey-main); color: #554020; }
 
     .search-box {
       position: relative;
@@ -314,18 +290,13 @@
       border-color: var(--mint-deep);
     }
 
-    .btn-edit-active {
-      background: #FDF1EC;
-      border-color: var(--peach-main);
-      color: var(--peach-deep);
-    }
-
     /* 主要內容區：三欄卡片 + 行政專區 */
     .main-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
       margin-bottom: 22px;
+      align-items: start;
     }
 
     .main-grid.single-focus {
@@ -340,34 +311,23 @@
       box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: box-shadow 0.2s ease;
     }
 
     .section-card:hover {
       box-shadow: var(--shadow-hover);
     }
 
-    .section-card.theme-mint {
-      border-color: var(--mint-border);
-    }
-
-    .section-card.theme-peach {
-      border-color: var(--peach-border);
-    }
-
-    .section-card.theme-sky {
-      border-color: var(--sky-border);
-    }
-
-    .section-card.theme-honey {
-      border-color: var(--honey-border);
-    }
+    .section-card.theme-mint { border-color: var(--mint-border); }
+    .section-card.theme-peach { border-color: var(--peach-border); }
+    .section-card.theme-sky { border-color: var(--sky-border); }
+    .section-card.theme-honey { border-color: var(--honey-border); }
 
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 2px dashed var(--border-warm);
@@ -377,6 +337,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .section-icon {
@@ -406,10 +367,41 @@
       color: var(--text-muted);
     }
 
+    .section-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .add-sub-pill {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 11px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .add-sub-pill:hover {
+      background: var(--honey-bg);
+      border-color: var(--honey-main);
+      color: var(--honey-deep);
+    }
+
     .add-mini-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
       border: 1.5px dashed var(--border-strong);
       background: var(--surface-soft);
       color: var(--text-sub);
@@ -420,6 +412,7 @@
       align-items: center;
       justify-content: center;
       transition: all 0.18s ease;
+      flex-shrink: 0;
     }
 
     .add-mini-btn:hover {
@@ -434,21 +427,30 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      flex: 1;
+      min-height: 24px;
+      border-radius: var(--radius-md);
+      transition: background 0.15s ease, outline 0.15s ease;
+    }
+
+    .link-list.drag-over-empty {
+      background: rgba(107, 184, 153, 0.1);
+      outline: 2px dashed var(--mint-main);
+      outline-offset: 2px;
     }
 
     .link-item {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 10px;
+      padding: 11px 12px;
       border-radius: var(--radius-md);
       background: var(--bg-cream);
       border: 1.5px solid transparent;
-      text-decoration: none;
       color: var(--text-main);
-      transition: all 0.18s ease;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease, opacity 0.16s ease;
     }
 
     .link-item:hover {
@@ -463,16 +465,63 @@
     .theme-sky .link-item:hover { border-color: var(--sky-main); }
     .theme-honey .link-item:hover { border-color: var(--honey-main); }
 
+    /* 拖曳狀態樣式 */
+    .drag-handle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      letter-spacing: -1px;
+      cursor: grab;
+      padding: 2px 2px;
+      opacity: 0.55;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+
+    .link-item:hover .drag-handle {
+      opacity: 1;
+      color: var(--text-sub);
+    }
+
+    .link-item:active .drag-handle {
+      cursor: grabbing;
+    }
+
+    .link-item.dragging {
+      opacity: 0.4;
+      border: 1.5px dashed var(--mint-main);
+      transform: scale(0.98);
+    }
+
+    .link-item.drag-over-top::before,
+    .link-item.drag-over-bottom::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--mint-main);
+      pointer-events: none;
+    }
+
+    .link-item.drag-over-top::before {
+      top: -6px;
+    }
+
+    .link-item.drag-over-bottom::after {
+      bottom: -6px;
+    }
+
     .link-emoji {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
       background: var(--surface);
       border: 1px solid var(--border-warm);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       flex-shrink: 0;
     }
 
@@ -482,7 +531,7 @@
     }
 
     .link-name {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
@@ -491,7 +540,7 @@
     }
 
     .link-note {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--text-sub);
       white-space: nowrap;
       overflow: hidden;
@@ -513,16 +562,14 @@
 
     .link-arrow {
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       transition: transform 0.18s ease, color 0.18s ease;
     }
 
     .link-item:hover .link-arrow {
-      transform: translateX(3px);
-      color: var(--text-main);
+      display: none;
     }
 
-    /* 連結編輯操作按鈕 */
     .item-controls {
       display: none;
       align-items: center;
@@ -530,20 +577,14 @@
       flex-shrink: 0;
     }
 
-    body.edit-mode .item-controls,
     .link-item:hover .item-controls {
       display: flex;
     }
 
-    body.edit-mode .link-arrow,
-    .link-item:hover .link-arrow {
-      display: none;
-    }
-
     .ctrl-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
+      width: 27px;
+      height: 27px;
+      border-radius: 8px;
       border: 1px solid var(--border-warm);
       background: var(--surface);
       color: var(--text-sub);
@@ -551,7 +592,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       transition: all 0.15s ease;
     }
 
@@ -567,22 +608,39 @@
       border-color: #EFA8A8;
     }
 
-    /* 行政工作專區（內含三個子分類） */
-    .admin-section {
-      margin-bottom: 22px;
+    /* 子區塊容器（適用於所有主分類！） */
+    .subsections-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 14px;
     }
 
-    .admin-subgrid {
+    .subsections-wrap.is-empty {
+      display: none;
+    }
+
+    /* 行政工作預設橫向多欄排列 */
+    .admin-section .subsections-wrap {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
+      margin-top: 0;
+    }
+
+    .admin-section .direct-list-wrap.is-empty {
+      display: none;
+    }
+
+    .admin-section .direct-list-wrap {
+      margin-bottom: 16px;
     }
 
     .sub-box {
       background: var(--bg-cream);
       border: 1.5px solid var(--border-warm);
       border-radius: 20px;
-      padding: 15px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
     }
@@ -591,31 +649,43 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 11px;
     }
 
     .sub-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: var(--radius-pill);
       color: var(--text-main);
       background: var(--surface);
       border: 1.5px solid var(--border-warm);
+      min-width: 0;
+    }
+
+    .sub-badge-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .sub-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
-    .sub-online .sub-dot { background: var(--sub-online); }
-    .sub-talk .sub-dot { background: var(--sub-talk); }
-    .sub-workshop .sub-dot { background: var(--sub-workshop); }
+    .sub-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
 
     .sub-box .link-item {
       background: var(--surface);
@@ -623,21 +693,25 @@
     }
 
     .sub-box .link-item:hover {
-      border-color: var(--honey-main);
+      border-color: var(--mint-main);
+    }
+
+    .admin-section {
+      margin-bottom: 22px;
     }
 
     /* 空狀態 */
     .empty-hint {
       text-align: center;
-      padding: 20px 12px;
+      padding: 16px 12px;
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       border: 1.5px dashed var(--border-warm);
       border-radius: var(--radius-md);
-      background: rgba(255, 253, 247, 0.5);
+      background: rgba(255, 253, 247, 0.55);
     }
 
-    /* 今日小紙條 (可折疊/輕量備忘) */
+    /* 今日小紙條 */
     .memo-card {
       background: var(--surface);
       border: 2px solid var(--border-warm);
@@ -773,7 +847,7 @@
       background: #fff;
     }
 
-    .emoji-picker {
+    .emoji-picker, .color-picker {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
@@ -793,14 +867,28 @@
       transition: all 0.15s ease;
     }
 
-    .emoji-opt:hover {
-      transform: scale(1.08);
-    }
+    .emoji-opt:hover { transform: scale(1.08); }
 
     .emoji-opt.selected {
       background: var(--mint-bg);
       border-color: var(--mint-main);
       box-shadow: 0 0 0 3px rgba(107, 184, 153, 0.2);
+    }
+
+    .color-opt {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .color-opt:hover { transform: scale(1.12); }
+
+    .color-opt.selected {
+      border-color: var(--text-main);
+      box-shadow: 0 0 0 3px rgba(89, 70, 56, 0.16);
     }
 
     .modal-footer {
@@ -838,9 +926,8 @@
       display: none !important;
     }
 
-    /* 響應式 */
     @media (max-width: 960px) {
-      .main-grid, .admin-subgrid {
+      .main-grid {
         grid-template-columns: 1fr;
       }
       .hero-card {
@@ -865,17 +952,16 @@
         </div>
         <div>
           <div class="hero-title-row">
-            <h1 class="hero-title" id="greetingTitle">早安，今天也慢慢來</h1>
+            <h1 class="hero-title">Lynn工作島</h1>
             <span class="date-pill" id="dateDisplay">載入日期中...</span>
           </div>
-          <p class="hero-quote" id="quoteDisplay">🌿 每一次陪伴都很珍貴，也別忘了先幫自己倒杯溫水喔</p>
+          <p class="hero-quote">如果你因錯過太陽而流淚，那麼你也將錯過群星</p>
         </div>
       </div>
 
       <div class="hero-actions">
         <button class="btn btn-primary" id="openAddBtn">＋ 新增連結</button>
-        <button class="btn" id="toggleEditBtn">✎ 管理模式</button>
-        <button class="btn" id="openSettingsBtn">☁️ 備份 / 還原</button>
+        <button class="btn" id="openAddSubBtn">＋ 新增子區塊</button>
       </div>
     </header>
 
@@ -900,7 +986,7 @@
       </div>
     </div>
 
-    <!-- 上排三大核心業務 -->
+    <!-- 主要工作區 -->
     <main>
       <div class="main-grid" id="coreGrid">
         <!-- 初談派案 -->
@@ -913,9 +999,15 @@
                 <div class="section-sub">預約、初談與派案流程</div>
               </div>
             </div>
-            <button class="add-mini-btn" data-add-cat="intake" title="在「初談派案」新增連結">＋</button>
+            <div class="section-header-actions">
+              <button class="add-sub-pill" data-add-sub="intake" title="在「初談派案」新增子區塊">＋子區塊</button>
+              <button class="add-mini-btn" data-add-cat="intake" title="在「初談派案」新增連結">＋</button>
+            </div>
           </div>
-          <div class="link-list" id="list-intake"></div>
+          <div class="direct-list-wrap">
+            <div class="link-list" id="list-intake" data-list-key="intake"></div>
+          </div>
+          <div class="subsections-wrap" id="subs-intake"></div>
         </section>
 
         <!-- 諮商晤談 -->
@@ -928,9 +1020,15 @@
                 <div class="section-sub">個案紀錄、行事曆與表單</div>
               </div>
             </div>
-            <button class="add-mini-btn" data-add-cat="counseling" title="在「諮商晤談」新增連結">＋</button>
+            <div class="section-header-actions">
+              <button class="add-sub-pill" data-add-sub="counseling" title="在「諮商晤談」新增子區塊">＋子區塊</button>
+              <button class="add-mini-btn" data-add-cat="counseling" title="在「諮商晤談」新增連結">＋</button>
+            </div>
           </div>
-          <div class="link-list" id="list-counseling"></div>
+          <div class="direct-list-wrap">
+            <div class="link-list" id="list-counseling" data-list-key="counseling"></div>
+          </div>
+          <div class="subsections-wrap" id="subs-counseling"></div>
         </section>
 
         <!-- 系心理師 -->
@@ -943,53 +1041,38 @@
                 <div class="section-sub">院系聯繫、導師諮詢與關懷</div>
               </div>
             </div>
-            <button class="add-mini-btn" data-add-cat="dept" title="在「系心理師」新增連結">＋</button>
+            <div class="section-header-actions">
+              <button class="add-sub-pill" data-add-sub="dept" title="在「系心理師」新增子區塊">＋子區塊</button>
+              <button class="add-mini-btn" data-add-cat="dept" title="在「系心理師」新增連結">＋</button>
+            </div>
           </div>
-          <div class="link-list" id="list-dept"></div>
+          <div class="direct-list-wrap">
+            <div class="link-list" id="list-dept" data-list-key="dept"></div>
+          </div>
+          <div class="subsections-wrap" id="subs-dept"></div>
         </section>
       </div>
 
-      <!-- 下排：行政工作（分三大子項） -->
+      <!-- 下排：行政工作（可自由新增／管理子區塊） -->
       <section class="section-card theme-honey admin-section" data-category-card="admin">
         <div class="section-header">
           <div class="section-title-wrap">
             <div class="section-icon">📋</div>
             <div>
               <h2 class="section-title">行政工作</h2>
-              <div class="section-sub">線上課程・系所演講・工作坊</div>
+              <div class="section-sub" id="adminSubLabel">線上課程・系所演講・工作坊</div>
             </div>
           </div>
-          <button class="add-mini-btn" data-add-cat="admin_online" title="在「行政工作」新增連結">＋</button>
-        </div>
-
-        <div class="admin-subgrid">
-          <!-- 線上課程 -->
-          <div class="sub-box sub-online">
-            <div class="sub-header">
-              <span class="sub-badge"><span class="sub-dot"></span> 💻 線上課程</span>
-              <button class="add-mini-btn" data-add-cat="admin_online" title="新增線上課程連結">＋</button>
-            </div>
-            <div class="link-list" id="list-admin_online"></div>
-          </div>
-
-          <!-- 系所演講 -->
-          <div class="sub-box sub-talk">
-            <div class="sub-header">
-              <span class="sub-badge"><span class="sub-dot"></span> 🎤 系所演講</span>
-              <button class="add-mini-btn" data-add-cat="admin_talk" title="新增系所演講連結">＋</button>
-            </div>
-            <div class="link-list" id="list-admin_talk"></div>
-          </div>
-
-          <!-- 工作坊 -->
-          <div class="sub-box sub-workshop">
-            <div class="sub-header">
-              <span class="sub-badge"><span class="sub-dot"></span> 🎨 工作坊</span>
-              <button class="add-mini-btn" data-add-cat="admin_workshop" title="新增工作坊連結">＋</button>
-            </div>
-            <div class="link-list" id="list-admin_workshop"></div>
+          <div class="section-header-actions">
+            <button class="add-sub-pill" data-add-sub="admin" title="在「行政工作」新增子區塊">＋子區塊</button>
+            <button class="add-mini-btn" data-add-cat="admin_online" title="在「行政工作」新增連結">＋</button>
           </div>
         </div>
+
+        <div class="direct-list-wrap" id="direct-wrap-admin">
+          <div class="link-list" id="list-admin" data-list-key="admin"></div>
+        </div>
+        <div class="subsections-wrap" id="subs-admin"></div>
       </section>
 
       <!-- 今日小紙條 -->
@@ -1016,14 +1099,7 @@
 
         <div class="form-group">
           <label class="form-label" for="linkCategory">分類位置</label>
-          <select class="form-select" id="linkCategory" required>
-            <option value="intake">🌱 初談派案</option>
-            <option value="counseling">☕ 諮商晤談</option>
-            <option value="dept">🏫 系心理師</option>
-            <option value="admin_online">💻 行政工作 — 線上課程</option>
-            <option value="admin_talk">🎤 行政工作 — 系所演講</option>
-            <option value="admin_workshop">🎨 行政工作 — 工作坊</option>
-          </select>
+          <select class="form-select" id="linkCategory" required></select>
         </div>
 
         <div class="form-group">
@@ -1054,37 +1130,66 @@
     </div>
   </div>
 
-  <!-- 備份與還原彈窗 -->
-  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true">
+  <!-- 新增 / 編輯子區塊彈窗 -->
+  <div class="modal-backdrop" id="subModal" role="dialog" aria-modal="true" aria-labelledby="subModalTitle">
     <div class="modal-card">
       <div class="modal-title">
-        <span>☁️ 備份與還原設定</span>
-        <button class="close-x" id="closeSettingsModal" aria-label="關閉">×</button>
+        <span id="subModalTitle">✨ 新增子區塊</span>
+        <button class="close-x" id="closeSubModal" aria-label="關閉">×</button>
       </div>
-      <p style="font-size:0.9rem; color:var(--text-sub); margin-bottom:16px;">
-        你的連結都會自動存在目前的瀏覽器裡。如果要換電腦或怕清除紀錄，可以匯出一份備份檔留著喔！
-      </p>
 
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="btn btn-primary" id="exportBtn" style="justify-content:center;">⬇️ 下載備份檔（JSON）</button>
-        <label class="btn" style="justify-content:center; cursor:pointer;">
-          ⬆️ 匯入備份檔還原
-          <input type="file" id="importInput" accept=".json" style="display:none;" />
-        </label>
-        <hr style="border:none; border-top:1.5px dashed var(--border-warm); margin:6px 0;" />
-        <button class="btn" id="resetDefaultBtn" style="justify-content:center; color:#C95B5B; border-color:#F2CBCB;">
-          ↺ 重設為預設範例連結
-        </button>
-      </div>
+      <form id="subForm">
+        <input type="hidden" id="editSubId" />
+
+        <div class="form-group">
+          <label class="form-label" for="subParent">所屬主欄位</label>
+          <select class="form-select" id="subParent" required>
+            <option value="intake">🌱 初談派案</option>
+            <option value="counseling">☕ 諮商晤談</option>
+            <option value="dept">🏫 系心理師</option>
+            <option value="admin">📋 行政工作</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="subName">子區塊名稱</label>
+          <input class="form-input" type="text" id="subName" placeholder="例如：團體諮商、經費核銷、研習活動" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">小圖示</label>
+          <div class="emoji-picker" id="subEmojiPicker"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">標籤圓點顏色</label>
+          <div class="color-picker" id="subColorPicker"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn" id="cancelSubModal">取消</button>
+          <button type="submit" class="btn btn-primary">儲存子區塊</button>
+        </div>
+      </form>
     </div>
   </div>
 
   <div class="toast" id="toast">已儲存</div>
 
   <script>
-    // =====================================================
-    // 預設範例資料（可直接在頁面上點擊編輯、替換成你的真實連結）
-    // =====================================================
+    const MAIN_SECTIONS = [
+      { id: 'intake', label: '🌱 初談派案' },
+      { id: 'counseling', label: '☕ 諮商晤談' },
+      { id: 'dept', label: '🏫 系心理師' },
+      { id: 'admin', label: '📋 行政工作' }
+    ];
+
+    const DEFAULT_SUBSECTIONS = [
+      { id: 'admin_online', parent: 'admin', name: '線上課程', emoji: '💻', color: '#8AC4B6' },
+      { id: 'admin_talk', parent: 'admin', name: '系所演講', emoji: '🎤', color: '#E6A58C' },
+      { id: 'admin_workshop', parent: 'admin', name: '工作坊', emoji: '🎨', color: '#B4A2D8' }
+    ];
+
     const DEFAULT_LINKS = [
       // 初談派案
       { id: 'i1', category: 'intake', name: '初談預約系統 / 表單', url: '', note: '點右側 ✎ 貼上你的連結', emoji: '📋' },
@@ -1120,37 +1225,37 @@
       '🏫', '🌱', '🍵', '📌', '🌤️', '🌷', '📎', '🔖'
     ];
 
-    const COZY_QUOTES = [
-      '🌿 每一次陪伴都很珍貴，也別忘了先幫自己倒杯溫水喔',
-      '☕ 事情一件一件慢慢來，今天的你也做得很好了',
-      '🌤️ 偶爾抬頭看看窗外，深呼吸三次再繼續下一件事吧',
-      '🌱 整理好常用連結，把力氣留給真正重要的事情',
-      '🍵 記得給自己留一點喘息的小空檔，小島生活不趕時間'
+    const SUB_COLOR_CHOICES = [
+      '#8AC4B6', '#E6A58C', '#B4A2D8', '#82B6DC',
+      '#E4BD62', '#E89EB8', '#98C98E', '#C9A882'
     ];
 
     const STORAGE_KEY = 'acnh_counselor_links_v1';
+    const SUBS_STORAGE_KEY = 'acnh_counselor_subs_v1';
     const MEMO_KEY = 'acnh_counselor_memo_v1';
 
     let links = loadLinks();
+    let subsections = loadSubsections();
     let activeFilter = 'all';
     let searchQuery = '';
-    let editMode = false;
     let selectedEmoji = '🌿';
+    let selectedSubEmoji = '📌';
+    let selectedSubColor = SUB_COLOR_CHOICES[0];
+    let draggedLinkId = null;
 
     // DOM 元素
     const coreGrid = document.getElementById('coreGrid');
     const adminSection = document.querySelector('[data-category-card="admin"]');
     const searchInput = document.getElementById('searchInput');
-    const toggleEditBtn = document.getElementById('toggleEditBtn');
     const linkModal = document.getElementById('linkModal');
-    const settingsModal = document.getElementById('settingsModal');
+    const subModal = document.getElementById('subModal');
     const linkForm = document.getElementById('linkForm');
+    const subForm = document.getElementById('subForm');
     const memoInput = document.getElementById('memoInput');
     const memoStatus = document.getElementById('memoStatus');
 
     // 初始化
     initHeader();
-    initEmojiPicker();
     initMemo();
     renderAll();
 
@@ -1167,42 +1272,98 @@
       return JSON.parse(JSON.stringify(DEFAULT_LINKS));
     }
 
+    function loadSubsections() {
+      try {
+        const raw = localStorage.getItem(SUBS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.error('讀取子區塊資料失敗', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_SUBSECTIONS));
+    }
+
     function saveLinks() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
     }
 
+    function saveSubsections() {
+      localStorage.setItem(SUBS_STORAGE_KEY, JSON.stringify(subsections));
+    }
+
     function initHeader() {
       const now = new Date();
-      const hour = now.getHours();
-      let greet = '早安，今天也慢慢來';
-      if (hour >= 12 && hour < 18) greet = '午安，記得起身伸展一下';
-      else if (hour >= 18) greet = '晚安，今天也辛苦了';
-
-      document.getElementById('greetingTitle').textContent = greet;
-
       const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
       const dateStr = `${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()}（${weekdays[now.getDay()]}）`;
       document.getElementById('dateDisplay').textContent = dateStr;
-
-      const quote = COZY_QUOTES[now.getDate() % COZY_QUOTES.length];
-      document.getElementById('quoteDisplay').textContent = quote;
     }
 
-    function initEmojiPicker() {
-      const container = document.getElementById('emojiPicker');
+    function renderEmojiPicker(containerId, currentEmoji, onSelect) {
+      const container = document.getElementById(containerId);
       container.innerHTML = '';
       EMOJI_CHOICES.forEach(em => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'emoji-opt' + (em === selectedEmoji ? ' selected' : '');
+        btn.className = 'emoji-opt' + (em === currentEmoji ? ' selected' : '');
         btn.textContent = em;
         btn.addEventListener('click', () => {
-          selectedEmoji = em;
+          onSelect(em);
           container.querySelectorAll('.emoji-opt').forEach(b => b.classList.remove('selected'));
           btn.classList.add('selected');
         });
         container.appendChild(btn);
       });
+    }
+
+    function renderColorPicker(containerId, currentColor, onSelect) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      SUB_COLOR_CHOICES.forEach(col => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'color-opt' + (col === currentColor ? ' selected' : '');
+        btn.style.backgroundColor = col;
+        btn.addEventListener('click', () => {
+          onSelect(col);
+          container.querySelectorAll('.color-opt').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function populateCategorySelect(selectedValue) {
+      const sel = document.getElementById('linkCategory');
+      sel.innerHTML = '';
+
+      MAIN_SECTIONS.forEach(sec => {
+        const group = document.createElement('optgroup');
+        group.label = sec.label;
+
+        const mainOpt = document.createElement('option');
+        mainOpt.value = sec.id;
+        mainOpt.textContent = `${sec.label}（主欄位）`;
+        group.appendChild(mainOpt);
+
+        subsections
+          .filter(s => s.parent === sec.id)
+          .forEach(sub => {
+            const subOpt = document.createElement('option');
+            subOpt.value = sub.id;
+            subOpt.textContent = `　└ ${sub.emoji || '📌'} ${sub.name}`;
+            group.appendChild(subOpt);
+          });
+
+        sel.appendChild(group);
+      });
+
+      if (selectedValue && [...sel.options].some(o => o.value === selectedValue)) {
+        sel.value = selectedValue;
+      } else {
+        sel.value = 'intake';
+      }
     }
 
     function initMemo() {
@@ -1227,85 +1388,257 @@
       return 'https://' + trimmed;
     }
 
-    function renderAll() {
-      const categories = ['intake', 'counseling', 'dept', 'admin_online', 'admin_talk', 'admin_workshop'];
+    // 渲染單一列表（含拖曳排序與跨區拖放）
+    function renderLinkList(listEl, categoryKey, hideEmptyIfUnused = false) {
       const q = searchQuery.trim().toLowerCase();
+      const items = links.filter(item => {
+        if (item.category !== categoryKey) return false;
+        if (!q) return true;
+        return (
+          item.name.toLowerCase().includes(q) ||
+          (item.note && item.note.toLowerCase().includes(q)) ||
+          (item.url && item.url.toLowerCase().includes(q))
+        );
+      });
 
-      categories.forEach(cat => {
-        const listEl = document.getElementById(`list-${cat}`);
-        if (!listEl) return;
+      listEl.innerHTML = '';
+      listEl.dataset.listKey = categoryKey;
+      attachListDropEvents(listEl, categoryKey);
 
-        const items = links.filter(item => {
-          if (item.category !== cat) return false;
-          if (!q) return true;
-          return (
-            item.name.toLowerCase().includes(q) ||
-            (item.note && item.note.toLowerCase().includes(q)) ||
-            (item.url && item.url.toLowerCase().includes(q))
-          );
+      if (items.length === 0) {
+        if (hideEmptyIfUnused && !q) {
+          return 0;
+        }
+        const empty = document.createElement('div');
+        empty.className = 'empty-hint';
+        empty.textContent = q ? '沒有符合搜尋的連結 🍃' : '還沒有連結，點右上角 ＋ 新增或拖曳項目進來';
+        listEl.appendChild(empty);
+        return 0;
+      }
+
+      items.forEach(item => {
+        const hasUrl = Boolean(item.url && item.url.trim());
+        const card = document.createElement('div');
+        card.className = 'link-item';
+        card.draggable = true;
+        card.dataset.linkId = item.id;
+        card.dataset.categoryKey = categoryKey;
+
+        card.innerHTML = `
+          <span class="drag-handle" title="按住上下拖曳調整順序">⋮⋮</span>
+          <div class="link-emoji">${escapeHtml(item.emoji || '🌿')}</div>
+          <div class="link-info">
+            <div class="link-name">
+              ${escapeHtml(item.name)}
+              ${!hasUrl ? '<span class="link-unset-tag">尚未填網址</span>' : ''}
+            </div>
+            ${item.note ? `<div class="link-note">${escapeHtml(item.note)}</div>` : ''}
+          </div>
+          <span class="link-arrow">↗</span>
+          <div class="item-controls">
+            <button type="button" class="ctrl-btn edit" title="編輯連結">✎</button>
+            <button type="button" class="ctrl-btn del" title="刪除連結">✕</button>
+          </div>
+        `;
+
+        // 點擊卡片開啟連結（未填網址則開啟編輯）
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.item-controls')) return;
+          if (!hasUrl) {
+            openEditModal(item.id);
+          } else {
+            window.open(normalizeUrl(item.url), '_blank', 'noopener,noreferrer');
+          }
         });
 
-        listEl.innerHTML = '';
+        card.querySelector('.ctrl-btn.edit').addEventListener('click', (e) => {
+          e.stopPropagation();
+          openEditModal(item.id);
+        });
 
-        if (items.length === 0) {
-          const empty = document.createElement('div');
-          empty.className = 'empty-hint';
-          empty.textContent = q ? '沒有符合搜尋的連結 🍃' : '還沒有連結，點右上角 ＋ 新增吧';
-          listEl.appendChild(empty);
-          return;
+        card.querySelector('.ctrl-btn.del').addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (confirm(`確定要刪除「${item.name}」嗎？`)) {
+            links = links.filter(l => l.id !== item.id);
+            saveLinks();
+            renderAll();
+            showToast('已刪除連結');
+          }
+        });
+
+        // 拖曳事件
+        card.addEventListener('dragstart', (e) => {
+          draggedLinkId = item.id;
+          card.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', item.id);
+        });
+
+        card.addEventListener('dragend', () => {
+          draggedLinkId = null;
+          card.classList.remove('dragging');
+          clearAllDragIndicators();
+        });
+
+        card.addEventListener('dragover', (e) => {
+          if (!draggedLinkId || draggedLinkId === item.id) return;
+          e.preventDefault();
+          e.stopPropagation();
+          e.dataTransfer.dropEffect = 'move';
+
+          clearAllDragIndicators();
+          const rect = card.getBoundingClientRect();
+          const isUpper = (e.clientY - rect.top) < rect.height / 2;
+          card.classList.add(isUpper ? 'drag-over-top' : 'drag-over-bottom');
+        });
+
+        card.addEventListener('dragleave', () => {
+          card.classList.remove('drag-over-top', 'drag-over-bottom');
+        });
+
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!draggedLinkId || draggedLinkId === item.id) return;
+
+          const rect = card.getBoundingClientRect();
+          const insertBefore = (e.clientY - rect.top) < rect.height / 2;
+          reorderLink(draggedLinkId, item.id, categoryKey, insertBefore);
+          clearAllDragIndicators();
+        });
+
+        listEl.appendChild(card);
+      });
+
+      return items.length;
+    }
+
+    function attachListDropEvents(listEl, categoryKey) {
+      if (listEl.dataset.dropBound === '1') return;
+      listEl.dataset.dropBound = '1';
+
+      listEl.addEventListener('dragover', (e) => {
+        if (!draggedLinkId) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        if (!e.target.closest('.link-item')) {
+          clearAllDragIndicators();
+          listEl.classList.add('drag-over-empty');
+        }
+      });
+
+      listEl.addEventListener('dragleave', (e) => {
+        if (!listEl.contains(e.relatedTarget)) {
+          listEl.classList.remove('drag-over-empty');
+        }
+      });
+
+      listEl.addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (!draggedLinkId) return;
+        // 放到該列表最後面
+        moveLinkToListEnd(draggedLinkId, listEl.dataset.listKey);
+        clearAllDragIndicators();
+      });
+    }
+
+    function clearAllDragIndicators() {
+      document.querySelectorAll('.drag-over-top, .drag-over-bottom, .drag-over-empty').forEach(el => {
+        el.classList.remove('drag-over-top', 'drag-over-bottom', 'drag-over-empty');
+      });
+    }
+
+    function reorderLink(dragId, targetId, targetCategory, insertBefore) {
+      const fromIdx = links.findIndex(l => l.id === dragId);
+      if (fromIdx === -1) return;
+
+      const [moved] = links.splice(fromIdx, 1);
+      moved.category = targetCategory;
+
+      const targetIdx = links.findIndex(l => l.id === targetId);
+      if (targetIdx === -1) {
+        links.push(moved);
+      } else {
+        links.splice(insertBefore ? targetIdx : targetIdx + 1, 0, moved);
+      }
+
+      saveLinks();
+      renderAll();
+      showToast('已調整順序 ✨');
+    }
+
+    function moveLinkToListEnd(dragId, targetCategory) {
+      const fromIdx = links.findIndex(l => l.id === dragId);
+      if (fromIdx === -1) return;
+
+      const [moved] = links.splice(fromIdx, 1);
+      moved.category = targetCategory;
+      links.push(moved);
+
+      saveLinks();
+      renderAll();
+      showToast('已移動項目 ✨');
+    }
+
+    function renderAll() {
+      MAIN_SECTIONS.forEach(sec => {
+        const listEl = document.getElementById(`list-${sec.id}`);
+        const subsWrap = document.getElementById(`subs-${sec.id}`);
+        const childSubs = subsections.filter(s => s.parent === sec.id);
+
+        // 行政工作若主欄位沒直屬連結且有子區塊，隱藏空的主列表讓版面更俐落
+        const isAdmin = sec.id === 'admin';
+        const directCount = renderLinkList(listEl, sec.id, isAdmin && childSubs.length > 0);
+        if (isAdmin) {
+          const wrap = document.getElementById('direct-wrap-admin');
+          wrap.classList.toggle('is-empty', directCount === 0 && childSubs.length > 0);
+          const subNames = childSubs.map(s => s.name).join('・');
+          document.getElementById('adminSubLabel').textContent = subNames || '可點擊右上角新增子區塊';
         }
 
-        items.forEach(item => {
-          const hasUrl = Boolean(item.url && item.url.trim());
-          const a = document.createElement('a');
-          a.className = 'link-item';
-          a.href = hasUrl ? normalizeUrl(item.url) : '#';
-          if (hasUrl) {
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-          }
+        // 渲染子區塊
+        subsWrap.innerHTML = '';
+        subsWrap.classList.toggle('is-empty', childSubs.length === 0);
 
-          a.addEventListener('click', (e) => {
-            if (editMode || !hasUrl) {
-              e.preventDefault();
-              openEditModal(item.id);
-            }
-          });
+        childSubs.forEach(sub => {
+          const box = document.createElement('div');
+          box.className = 'sub-box';
 
-          a.innerHTML = `
-            <div class="link-emoji">${escapeHtml(item.emoji || '🌿')}</div>
-            <div class="link-info">
-              <div class="link-name">
-                ${escapeHtml(item.name)}
-                ${!hasUrl ? '<span class="link-unset-tag">尚未填網址</span>' : ''}
+          box.innerHTML = `
+            <div class="sub-header">
+              <span class="sub-badge">
+                <span class="sub-dot" style="background:${escapeHtml(sub.color || '#8AC4B6')}"></span>
+                <span class="sub-badge-text">${escapeHtml(sub.emoji || '📌')} ${escapeHtml(sub.name)}</span>
+              </span>
+              <div class="sub-actions">
+                <button type="button" class="ctrl-btn edit-sub" title="編輯子區塊">✎</button>
+                <button type="button" class="ctrl-btn del del-sub" title="刪除子區塊">✕</button>
+                <button type="button" class="add-mini-btn add-in-sub" title="在此子區塊新增連結">＋</button>
               </div>
-              ${item.note ? `<div class="link-note">${escapeHtml(item.note)}</div>` : ''}
             </div>
-            <span class="link-arrow">↗</span>
-            <div class="item-controls">
-              <button type="button" class="ctrl-btn edit" title="編輯連結">✎</button>
-              <button type="button" class="ctrl-btn del" title="刪除連結">✕</button>
-            </div>
+            <div class="link-list" data-list-key="${escapeHtml(sub.id)}"></div>
           `;
 
-          a.querySelector('.ctrl-btn.edit').addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            openEditModal(item.id);
-          });
-
-          a.querySelector('.ctrl-btn.del').addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            if (confirm(`確定要刪除「${item.name}」嗎？`)) {
-              links = links.filter(l => l.id !== item.id);
+          box.querySelector('.add-in-sub').addEventListener('click', () => openAddModal(sub.id));
+          box.querySelector('.edit-sub').addEventListener('click', () => openEditSubModal(sub.id));
+          box.querySelector('.del-sub').addEventListener('click', () => {
+            const subLinksCount = links.filter(l => l.category === sub.id).length;
+            const msg = subLinksCount > 0
+              ? `「${sub.name}」內還有 ${subLinksCount} 個連結，刪除子區塊後這些連結會一併移除，確定嗎？`
+              : `確定要刪除「${sub.name}」子區塊嗎？`;
+            if (confirm(msg)) {
+              subsections = subsections.filter(s => s.id !== sub.id);
+              links = links.filter(l => l.category !== sub.id);
+              saveSubsections();
               saveLinks();
               renderAll();
-              showToast('已刪除連結');
+              showToast('已刪除子區塊');
             }
           });
 
-          listEl.appendChild(a);
+          const subListEl = box.querySelector('.link-list');
+          renderLinkList(subListEl, sub.id, false);
+          subsWrap.appendChild(box);
         });
       });
 
@@ -1352,30 +1685,29 @@
       renderAll();
     });
 
-    // 管理模式切換
-    toggleEditBtn.addEventListener('click', () => {
-      editMode = !editMode;
-      document.body.classList.toggle('edit-mode', editMode);
-      toggleEditBtn.classList.toggle('btn-edit-active', editMode);
-      toggleEditBtn.textContent = editMode ? '✓ 完成管理' : '✎ 管理模式';
-      showToast(editMode ? '已開啟管理模式：點任一連結可直接編輯' : '已回到一般點擊模式');
-    });
-
-    // 開啟新增視窗
+    // 開啟新增連結彈窗
     document.getElementById('openAddBtn').addEventListener('click', () => openAddModal('intake'));
     document.querySelectorAll('[data-add-cat]').forEach(btn => {
-      btn.addEventListener('click', () => openAddModal(btn.dataset.addCat));
+      btn.addEventListener('click', () => {
+        let targetCat = btn.dataset.addCat;
+        // 如果預設的 admin_online 被刪除了，改選行政工作第一個子區塊或 admin
+        if (targetCat === 'admin_online' && !subsections.some(s => s.id === 'admin_online')) {
+          const firstAdminSub = subsections.find(s => s.parent === 'admin');
+          targetCat = firstAdminSub ? firstAdminSub.id : 'admin';
+        }
+        openAddModal(targetCat);
+      });
     });
 
     function openAddModal(defaultCat) {
       document.getElementById('modalTitleText').textContent = '🌱 新增工作連結';
       document.getElementById('editId').value = '';
-      document.getElementById('linkCategory').value = defaultCat || 'intake';
+      populateCategorySelect(defaultCat || 'intake');
       document.getElementById('linkName').value = '';
       document.getElementById('linkUrl').value = '';
       document.getElementById('linkNote').value = '';
       selectedEmoji = '🌿';
-      initEmojiPicker();
+      renderEmojiPicker('emojiPicker', selectedEmoji, em => { selectedEmoji = em; });
       linkModal.classList.add('open');
       setTimeout(() => document.getElementById('linkName').focus(), 60);
     }
@@ -1385,12 +1717,12 @@
       if (!item) return;
       document.getElementById('modalTitleText').textContent = '✎ 編輯工作連結';
       document.getElementById('editId').value = item.id;
-      document.getElementById('linkCategory').value = item.category;
+      populateCategorySelect(item.category);
       document.getElementById('linkName').value = item.name;
       document.getElementById('linkUrl').value = item.url || '';
       document.getElementById('linkNote').value = item.note || '';
       selectedEmoji = item.emoji || '🌿';
-      initEmojiPicker();
+      renderEmojiPicker('emojiPicker', selectedEmoji, em => { selectedEmoji = em; });
       linkModal.classList.add('open');
       setTimeout(() => document.getElementById('linkUrl').focus(), 60);
     }
@@ -1412,7 +1744,6 @@
       const name = document.getElementById('linkName').value.trim();
       const url = document.getElementById('linkUrl').value.trim();
       const note = document.getElementById('linkNote').value.trim();
-
       if (!name) return;
 
       if (id) {
@@ -1438,80 +1769,90 @@
       closeLinkModalFn();
     });
 
-    // 備份 / 還原彈窗
-    document.getElementById('openSettingsBtn').addEventListener('click', () => {
-      settingsModal.classList.add('open');
-    });
-    document.getElementById('closeSettingsModal').addEventListener('click', () => {
-      settingsModal.classList.remove('open');
-    });
-    settingsModal.addEventListener('click', (e) => {
-      if (e.target === settingsModal) settingsModal.classList.remove('open');
+    // 新增 / 編輯子區塊彈窗
+    document.getElementById('openAddSubBtn').addEventListener('click', () => openAddSubModal('admin'));
+    document.querySelectorAll('[data-add-sub]').forEach(btn => {
+      btn.addEventListener('click', () => openAddSubModal(btn.dataset.addSub));
     });
 
-    document.getElementById('exportBtn').addEventListener('click', () => {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        links,
-        memo: memoInput.value
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const d = new Date();
-      a.href = url;
-      a.download = `小島工作手帳備份_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('已下載備份檔 ☁️');
+    function openAddSubModal(defaultParent) {
+      document.getElementById('subModalTitle').textContent = '✨ 新增子區塊';
+      document.getElementById('editSubId').value = '';
+      document.getElementById('subParent').value = defaultParent || 'admin';
+      document.getElementById('subName').value = '';
+      selectedSubEmoji = '📌';
+      selectedSubColor = SUB_COLOR_CHOICES[subsections.length % SUB_COLOR_CHOICES.length];
+      renderEmojiPicker('subEmojiPicker', selectedSubEmoji, em => { selectedSubEmoji = em; });
+      renderColorPicker('subColorPicker', selectedSubColor, col => { selectedSubColor = col; });
+      subModal.classList.add('open');
+      setTimeout(() => document.getElementById('subName').focus(), 60);
+    }
+
+    function openEditSubModal(subId) {
+      const sub = subsections.find(s => s.id === subId);
+      if (!sub) return;
+      document.getElementById('subModalTitle').textContent = '✎ 編輯子區塊';
+      document.getElementById('editSubId').value = sub.id;
+      document.getElementById('subParent').value = sub.parent;
+      document.getElementById('subName').value = sub.name;
+      selectedSubEmoji = sub.emoji || '📌';
+      selectedSubColor = sub.color || SUB_COLOR_CHOICES[0];
+      renderEmojiPicker('subEmojiPicker', selectedSubEmoji, em => { selectedSubEmoji = em; });
+      renderColorPicker('subColorPicker', selectedSubColor, col => { selectedSubColor = col; });
+      subModal.classList.add('open');
+      setTimeout(() => document.getElementById('subName').focus(), 60);
+    }
+
+    function closeSubModalFn() {
+      subModal.classList.remove('open');
+    }
+
+    document.getElementById('closeSubModal').addEventListener('click', closeSubModalFn);
+    document.getElementById('cancelSubModal').addEventListener('click', closeSubModalFn);
+    subModal.addEventListener('click', (e) => {
+      if (e.target === subModal) closeSubModalFn();
     });
 
-    document.getElementById('importInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        try {
-          const data = JSON.parse(evt.target.result);
-          if (Array.isArray(data.links)) {
-            links = data.links;
-            saveLinks();
-          } else if (Array.isArray(data)) {
-            links = data;
-            saveLinks();
-          } else {
-            throw new Error('格式不符');
-          }
-          if (typeof data.memo === 'string') {
-            memoInput.value = data.memo;
-            localStorage.setItem(MEMO_KEY, data.memo);
-          }
-          renderAll();
-          settingsModal.classList.remove('open');
-          showToast('已成功還原備份 ✨');
-        } catch (err) {
-          alert('這個檔案似乎不是正確的備份檔喔，請確認後再試一次。');
+    subForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editSubId').value;
+      const parent = document.getElementById('subParent').value;
+      const name = document.getElementById('subName').value.trim();
+      if (!name) return;
+
+      if (id) {
+        const idx = subsections.findIndex(s => s.id === id);
+        if (idx !== -1) {
+          subsections[idx] = {
+            ...subsections[idx],
+            parent,
+            name,
+            emoji: selectedSubEmoji,
+            color: selectedSubColor
+          };
         }
-        e.target.value = '';
-      };
-      reader.readAsText(file);
-    });
-
-    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
-      if (confirm('確定要重設為預設範例連結嗎？目前的連結將會被覆蓋喔！')) {
-        links = JSON.parse(JSON.stringify(DEFAULT_LINKS));
-        saveLinks();
-        renderAll();
-        settingsModal.classList.remove('open');
-        showToast('已重設為預設範例');
+        showToast('已更新子區塊 ✨');
+      } else {
+        subsections.push({
+          id: 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          parent,
+          name,
+          emoji: selectedSubEmoji,
+          color: selectedSubColor
+        });
+        showToast(`已新增子區塊「${name}」🌱`);
       }
+
+      saveSubsections();
+      renderAll();
+      closeSubModalFn();
     });
 
     // 鍵盤 Esc 關閉彈窗
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         linkModal.classList.remove('open');
-        settingsModal.classList.remove('open');
+        subModal.classList.remove('open');
       }
     });
 
